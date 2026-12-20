@@ -30,7 +30,6 @@
       control.hidden = reduced.matches;
       control.setAttribute('aria-label', paused ? 'Play all motion' : 'Pause all motion');
       control.title = paused ? 'Play all motion' : 'Pause all motion';
-      control.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
       const label = control.querySelector('.motion-label');
       if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
     });

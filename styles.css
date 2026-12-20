@@ -72,3 +72,11 @@ html.motion-paused *::before,html.motion-paused *::after{animation-play-state:pa
 .contact-actions{margin-top:0}
 .contact-bottom{flex-wrap:wrap}
 @media(min-width:701px) and (max-width:1100px){.hero .intro{max-width:calc(100% - 48px)}}
+.icon{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2}
+.motion-toggle .icon{width:18px;height:18px;stroke-width:3}
+.icon-play{display:none;fill:currentColor;stroke:none}
+.motion-paused .icon-pause{display:none}
+.motion-paused .icon-play{display:inline}
+p{text-wrap:pretty}
+@media(max-width:700px){.contact-bottom,.contact-actions{width:100%}.contact-actions{flex-direction:column}.contact-actions .button{justify-content:space-between}}
+.wordmark{align-items:baseline;line-height:44px}.wordmark span{flex:none;width:8px;height:8px;margin-left:3px;border-radius:50%;background:var(--orange);font-size:inherit}
