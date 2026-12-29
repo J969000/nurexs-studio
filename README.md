@@ -33,3 +33,9 @@ Keep the matching JPGs as posters. Video sources load within 250px of the viewpo
 Planned widths: 320, 390, 820, 1440 and 1920px. Phone layouts stack; tablet service cards put artwork beside text; desktops show three service columns. Content is capped at 1152px.
 
 Reviewed in Chrome at 320, 390, 820, 1440 and 1920px.
+
+## Pages, SEO and GEO
+
+Service, market, guide and about pages are generated. Edit `tools/content.py` (services, countries) or `tools/guides.py` (guides, about), then run `python3 tools/build.py`. It rewrites those pages, the homepage footer and structured data, `sitemap.xml` and `llms.txt`.
+
+After publishing new pages, tell Bing and other IndexNow engines with the key file `cc7c3004970d15c336caf741568e4760.txt`.
