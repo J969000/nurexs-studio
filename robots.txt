@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# AI search and answer engines are welcome.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 Sitemap: https://nurexs.com/sitemap.xml

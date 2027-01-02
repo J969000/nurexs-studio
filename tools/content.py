@@ -2,7 +2,7 @@
 
 WHATSAPP = "60136193191"
 EMAIL = "hello@nurexs.com"
-MARKETS_LINE = "Malaysia, Singapore, Australia, the United States and the United Kingdom"
+MARKETS_LINE = "the United States, the United Kingdom, Canada, Australia, New Zealand, Ireland, Singapore, the UAE and Malaysia"
 
 SERVICES = [
     dict(
@@ -114,7 +114,7 @@ SERVICES = [
              ("What's the difference between SEO and GEO?",
               "SEO is about ranking in search results. GEO is about being mentioned in answers from AI assistants. GEO builds on SEO, because AI assistants that search the web still rely on pages that are indexed and trusted."),
              ("Which countries do you work with?",
-              f"Clients anywhere, with a focus on {MARKETS_LINE}. Search results differ by country, so keyword research is done for the markets you sell in.")],
+              f"Clients anywhere in the world, including {MARKETS_LINE}. Search results differ by country, so keyword research is done for the markets you sell in.")],
         related=["geo", "landing-page-design", "n8n-automation"],
     ),
     dict(
@@ -236,4 +236,55 @@ MARKETS = [
                 ("Pay simply.", "Pay by card through Stripe or by bank transfer through Wise.")],
         services=["geo", "seo", "n8n-automation", "landing-page-design", "short-form-clips", "ai-product-videos"],
     ),
+    dict(
+        slug="canada", name="Canada", adj="Canadian", lang="en-CA",
+        title="Video, Web, SEO and Automation for Canadian Businesses | Nurexs",
+        desc="Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Canadian businesses. Brief at the end of your day, get work back by morning.",
+        h1="For businesses in Canada.",
+        intro="Nurexs works with Canadian businesses and creators on short clips, AI product videos, landing pages, SEO, GEO and n8n automation, remotely and overnight.",
+        points=[("Work moves while you sleep.", "GMT+8 is 12 to 13 hours ahead of Toronto and 15 to 16 ahead of Vancouver. Send a brief in the evening and wake up to progress."),
+                ("Canadian spelling.", "Copy follows Canadian English: colour and centre, with -ize endings. Pages are in English; French versions are not offered."),
+                ("Consent-aware follow-ups.", "Email automation is built around the consent you already hold, with unsubscribe links kept in place, in line with Canada's anti-spam law (CASL)."),
+                ("Pay in dollars.", "Pay by card through Stripe or by bank transfer through Wise, which both handle Canadian dollars.")],
+        services=["short-form-clips", "n8n-automation", "seo", "geo", "ai-product-videos", "landing-page-design"],
+    ),
+    dict(
+        slug="new-zealand", name="New Zealand", adj="New Zealand", lang="en-NZ",
+        title="Video, Web, SEO and Automation for New Zealand Businesses | Nurexs",
+        desc="Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for New Zealand businesses, with a working day that overlaps most of yours.",
+        h1="For businesses in New Zealand.",
+        intro="Nurexs works with New Zealand businesses on short clips, AI product videos, landing pages, SEO, GEO and n8n automation, remotely and mostly in your working hours.",
+        points=[("Your afternoon is my morning.", "New Zealand is four hours ahead of GMT+8, or five during daylight saving, so your late morning and afternoon overlap with my day."),
+                ("New Zealand English.", "Copy uses New Zealand spelling and phrasing, not American defaults."),
+                ("Search in New Zealand.", "Keyword research uses New Zealand results, which often differ from Australia's."),
+                ("Pay simply.", "Pay by card through Stripe or by bank transfer through Wise, including in New Zealand dollars.")],
+        services=["seo", "geo", "landing-page-design", "n8n-automation", "ai-product-videos", "short-form-clips"],
+    ),
+    dict(
+        slug="ireland", name="Ireland", adj="Irish", lang="en-IE",
+        title="Video, Web, SEO and Automation for Businesses in Ireland | Nurexs",
+        desc="Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Ireland. Your morning overlaps my afternoon; GDPR-aware workflows.",
+        h1="For businesses in Ireland.",
+        intro="Nurexs works with Irish businesses on short clips, AI product videos, landing pages, SEO, GEO and n8n automation, remotely, with a daily overlap.",
+        points=[("A daily overlap.", "GMT+8 is eight hours ahead of Dublin, or seven during Irish summer time, so your morning meets my afternoon."),
+                ("Irish and British spelling.", "Copy uses the spelling your customers expect: organise, optimise, colour."),
+                ("GDPR-aware automation.", "Workflows collect only the data they need and can run on a self-hosted n8n server in the EU, so personal data stays where you want it."),
+                ("Pay in euros.", "Pay by card through Stripe or by bank transfer through Wise, in euros.")],
+        services=["n8n-automation", "geo", "seo", "landing-page-design", "short-form-clips", "ai-product-videos"],
+    ),
+    dict(
+        slug="united-arab-emirates", name="the United Arab Emirates", adj="UAE", lang="en-AE",
+        title="Video, Web, SEO and Automation for UAE Businesses | Nurexs",
+        desc="Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Dubai, Abu Dhabi and across the UAE, four hours behind GMT+8.",
+        h1="For businesses in the UAE.",
+        intro="Nurexs works with businesses in Dubai, Abu Dhabi and across the UAE on short clips, AI product videos, landing pages, SEO, GEO and n8n automation, remotely.",
+        points=[("Almost the same day.", "The UAE is four hours behind GMT+8 all year, with no daylight saving, so most of your working day overlaps with mine."),
+                ("Monday to Friday.", "The UAE's Monday-to-Friday working week lines up with mine, so there's no weekend gap."),
+                ("English-language content.", "Pages, ads and clips are written in English. Arabic versions are not offered, so a native Arabic writer is best for those."),
+                ("Pay simply.", "Pay by card through Stripe or by bank transfer through Wise, which supports UAE dirhams.")],
+        services=["ai-product-videos", "landing-page-design", "geo", "seo", "n8n-automation", "short-form-clips"],
+    ),
 ]
+
+ORDER = ["united-states", "united-kingdom", "canada", "australia", "new-zealand", "ireland", "singapore", "united-arab-emirates", "malaysia"]
+MARKETS.sort(key=lambda m: ORDER.index(m["slug"]))

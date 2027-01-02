@@ -1,6 +1,6 @@
 # Nurexs
 
-> Nurexs is a small remote studio run by J. It makes short-form clips from long videos, AI product videos and images, and landing pages, and works on SEO, generative engine optimization (GEO) and n8n automation. Clients are served remotely, with a focus on Malaysia, Singapore, Australia, the United States and the United Kingdom.
+> Nurexs is a small remote studio run by J. It makes short-form clips from long videos, AI product videos and images, and landing pages, and works on SEO, generative engine optimization (GEO) and n8n automation. Clients are served remotely, with a focus on the United States, the United Kingdom, Canada, Australia, New Zealand, Ireland, Singapore, the UAE and Malaysia.
 
 Contact: hello@nurexs.com or WhatsApp https://wa.me/60136193191. Payment by Stripe or Wise. Projects are quoted individually; a small trial is available.
 
@@ -13,13 +13,19 @@ Contact: hello@nurexs.com or WhatsApp https://wa.me/60136193191. Payment by Stri
 - [n8n automation](https://nurexs.com/n8n-automation/): n8n automation for small businesses: workflow fixes, lead follow-up, AI inbox triage, and links between Gmail, Google Sheets, CRMs and your other tools.
 
 ## Where we work
-- [Malaysia](https://nurexs.com/malaysia/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Malaysia. Same time zone, remote by email and WhatsApp.
-- [Singapore](https://nurexs.com/singapore/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Singapore businesses. Same GMT+8 time zone, remote by email and WhatsApp.
-- [Australia](https://nurexs.com/australia/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Australian businesses, with hours that overlap Sydney, Melbourne and Perth.
+- [Worldwide](https://nurexs.com/worldwide/): How Nurexs works with clients in any country and time zone.
 - [United States](https://nurexs.com/united-states/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for US businesses and creators. Brief at the end of your day, get work back by morning.
 - [United Kingdom](https://nurexs.com/united-kingdom/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for UK businesses. Your morning overlaps my afternoon; copy in British English.
+- [Canada](https://nurexs.com/canada/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Canadian businesses. Brief at the end of your day, get work back by morning.
+- [Australia](https://nurexs.com/australia/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Australian businesses, with hours that overlap Sydney, Melbourne and Perth.
+- [New Zealand](https://nurexs.com/new-zealand/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for New Zealand businesses, with a working day that overlaps most of yours.
+- [Ireland](https://nurexs.com/ireland/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Ireland. Your morning overlaps my afternoon; GDPR-aware workflows.
+- [Singapore](https://nurexs.com/singapore/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for Singapore businesses. Same GMT+8 time zone, remote by email and WhatsApp.
+- [United Arab Emirates](https://nurexs.com/united-arab-emirates/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Dubai, Abu Dhabi and across the UAE, four hours behind GMT+8.
+- [Malaysia](https://nurexs.com/malaysia/): Short clips, AI product videos, landing pages, SEO, GEO and n8n automation for businesses in Malaysia. Same time zone, remote by email and WhatsApp.
 
 ## Guides
+- [How to get your business recommended by ChatGPT.](https://nurexs.com/guides/get-recommended-by-chatgpt/): A checklist for getting your business mentioned by ChatGPT, Perplexity, Gemini and Copilot: crawler access, Bing indexing, clear facts, reviews and lists.
 - [What is GEO? Generative engine optimization, explained.](https://nurexs.com/guides/what-is-geo/): Generative engine optimization (GEO) in plain English: how ChatGPT, Gemini, Perplexity and AI Overviews pick sources, and how a small business gets mentioned.
 - [n8n vs Zapier vs Make: which one fits a small business?](https://nurexs.com/guides/n8n-vs-zapier-vs-make/): A practical comparison of n8n, Zapier and Make for small businesses: pricing models, self-hosting, AI workflows, ease of use and when each one is the right choice.
 - [How to turn a podcast episode into short clips people watch.](https://nurexs.com/guides/podcast-to-short-clips/): How to turn podcast and YouTube episodes into short vertical clips for Shorts, Reels, TikTok and LinkedIn: moments, hooks, captions, framing and posting.

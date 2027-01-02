@@ -2,6 +2,74 @@
 
 GUIDES = [
     dict(
+        slug="get-recommended-by-chatgpt", published="2027-01-02", media="geo",
+        title="How to Get Your Business Recommended by ChatGPT | Nurexs",
+        desc="A checklist for getting your business mentioned by ChatGPT, Perplexity, Gemini and Copilot: crawler access, Bing indexing, clear facts, reviews and lists.",
+        h1="How to get your business recommended by ChatGPT.",
+        lede="When someone asks ChatGPT for “the best” business like yours, it doesn't pick at random. Here's what it looks at, and a checklist you can work through this week.",
+        faq=[("Can I pay to be recommended by ChatGPT?", "No. There is no way to buy placement in ChatGPT's answers. Mentions come from what it finds and trusts on the web."),
+             ("Why does ChatGPT recommend my competitors but not me?", "Usually because they appear on more of the pages it reads: comparison articles, directories, review sites and forums. Your own website alone is rarely enough."),
+             ("How long does it take to show up in AI answers?", "Pages can be found within days once they are indexed, but being trusted enough to be recommended usually takes months of consistent mentions across other sites."),
+             ("Do different people get different answers?", "Yes. Answers change with the wording of the question, the user's location, whether search is used and the chat so far. Check with several phrasings, not one.")],
+        body="""
+<h2>How ChatGPT chooses who to recommend</h2>
+<p>For questions like <em>“best n8n consultant for a small business”</em> or <em>“who makes AI product videos for Shopify stores?”</em>, ChatGPT usually searches the web, reads a handful of results and summarises them. It draws on third-party search providers, including Microsoft Bing, plus OpenAI's own crawler. Perplexity, Copilot and Gemini work in a similar way with their own indexes.</p>
+<p>So the question becomes: when an assistant searches for your category, do the pages it finds mention you, clearly and in a positive light?</p>
+
+<h2>Step 1: let the right crawlers in</h2>
+<p>Check your <code>robots.txt</code> file. Many sites block AI crawlers without meaning to, often through a security plugin or a hosting default.</p>
+<ul>
+  <li><strong>OAI-SearchBot</strong> is the crawler OpenAI uses to show sites in ChatGPT search. Block it and your pages can't appear as sources.</li>
+  <li><strong>GPTBot</strong> collects data for training OpenAI's models. You can block it and still allow OAI-SearchBot.</li>
+  <li><strong>PerplexityBot</strong> does the same job for Perplexity's answers.</li>
+  <li><strong>Google-Extended</strong> controls some uses of your content for Gemini. It doesn't affect Google Search, including AI Overviews.</li>
+</ul>
+<p>To allow ChatGPT search explicitly, a minimal entry looks like this:</p>
+<pre><code>User-agent: OAI-SearchBot
+Allow: /</code></pre>
+
+<h2>Step 2: get indexed in Bing, not just Google</h2>
+<p>Most businesses only ever set up Google Search Console. Because ChatGPT and Copilot draw on Bing, also verify your site in <a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a> (you can import it from Google Search Console in a few clicks) and submit your sitemap. Then search Bing for your business name and main service to confirm your pages show up.</p>
+
+<h2>Step 3: make your facts impossible to misread</h2>
+<p>Assistants recommend businesses they can describe with confidence. On your homepage and service pages, state plainly:</p>
+<ul>
+  <li>What you do, in the words customers use (“n8n automation for small businesses”, not “intelligent workflow solutions”).</li>
+  <li>Who it's for and where you work, including whether you serve clients worldwide.</li>
+  <li>How to start: a trial, a quote, a consultation.</li>
+</ul>
+<p>Add <a href="https://schema.org/Organization">Organization</a> and Service structured data, and keep your name, description and links identical on your site, LinkedIn, Google Business Profile and directories.</p>
+
+<h2>Step 4: answer the questions buyers ask</h2>
+<p>Assistants quote pages that answer a question directly. Write a short page or FAQ for each question that comes up before people buy: how pricing works, how long it takes, what's included, how you compare with the alternatives. Put the answer in the first sentence, then the detail.</p>
+
+<h2>Step 5: be on the pages assistants read</h2>
+<p>This step matters most, and it's the one most businesses skip. Ask ChatGPT, Perplexity and Gemini your customers' questions and look at the sources they link. They are usually:</p>
+<ul>
+  <li><strong>“Best of” and comparison articles</strong> for your category and country. Contact the authors with a genuine reason to include you; don't pay for fake lists.</li>
+  <li><strong>Directories and marketplaces</strong> such as Clutch, Upwork, Contra, G2 or industry-specific listings, with a complete profile that links to your site.</li>
+  <li><strong>Reviews</strong> on Google, Trustpilot and the platforms your customers use. Ask real clients; never write or buy reviews.</li>
+  <li><strong>Communities</strong> like Reddit, industry forums and YouTube, where helpful, non-promotional answers build a record over time.</li>
+</ul>
+
+<h2>Step 6: measure it the simple way</h2>
+<ol>
+  <li>Write 10 to 20 questions a buyer would ask, across services, countries and comparisons.</li>
+  <li>Ask each in ChatGPT with search on, Perplexity, Gemini and Copilot. Record who is mentioned and which sources are cited.</li>
+  <li>Repeat monthly with the same questions. Progress shows up as new sources mentioning you, then as mentions in the answers themselves.</li>
+</ol>
+
+<h2>What to avoid</h2>
+<ul>
+  <li>Hidden text or instructions aimed at AI crawlers. Search engines treat it as spam, and it can get pages removed.</li>
+  <li>Hundreds of near-identical pages for every city or keyword.</li>
+  <li>Self-published “top 10” lists with yourself at number one. Assistants and readers both see through them.</li>
+</ul>
+<p class="sources">Further reading: <a href="https://platform.openai.com/docs/bots">OpenAI: crawlers and user agents</a> · <a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a">Bing Webmaster Guidelines</a> · <a href="/guides/what-is-geo/">What is GEO?</a></p>
+""",
+        related=["geo", "seo"],
+    ),
+    dict(
         slug="what-is-geo", published="2026-12-29", media="geo",
         title="What Is GEO? Generative Engine Optimization Explained | Nurexs",
         desc="Generative engine optimization (GEO) in plain English: how ChatGPT, Gemini, Perplexity and AI Overviews pick sources, and how a small business gets mentioned.",

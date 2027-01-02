@@ -10,8 +10,8 @@ from content import SERVICES, MARKETS, WHATSAPP, EMAIL, MARKETS_LINE
 from guides import GUIDES, ABOUT
 
 SITE = "https://nurexs.com"
-V = "4"
-UPDATED = "2026-12-29"
+V = "5"
+UPDATED = "2027-01-02"
 ARROW = '<span aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path d="M4 16 16 4M6.5 4H16v9.5"/></svg></span>'
 TOGGLE = '<button class="motion-toggle" type="button" hidden aria-label="Pause all motion" title="Pause all motion"><span aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path class="icon-pause" d="M7 4v12M13 4v12"/><path class="icon-play" d="M6 3.5v13l10.5-6.5z"/></svg></span></button>'
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23FF5A0A'/%3E%3C/svg%3E"
@@ -56,13 +56,13 @@ def footer():
             f'<p>Video, web + automation by J. Working remotely with clients worldwide.</p>'
             f'<p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="https://wa.me/{WHATSAPP}">WhatsApp</a></p></div>'
             f'<nav aria-label="Services"><h2>Services</h2><ul>{svc}</ul></nav>'
-            f'<nav aria-label="Where we work"><h2>Where we work</h2><ul>{mk}</ul></nav>'
+            f'<nav aria-label="Where we work"><h2>Where we work</h2><ul><li><a href="/worldwide/">Worldwide</a></li>{mk}</ul></nav>'
             f'<nav aria-label="Studio"><h2>Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li>{gd}</ul></nav>'
             f'</div></div></footer><!--/footer-->')
 
 
 def short_title(g):
-    return {"what-is-geo": "What is GEO?", "n8n-vs-zapier-vs-make": "n8n vs Zapier vs Make", "podcast-to-short-clips": "Podcast to short clips"}[g["slug"]]
+    return {"what-is-geo": "What is GEO?", "n8n-vs-zapier-vs-make": "n8n vs Zapier vs Make", "podcast-to-short-clips": "Podcast to short clips", "get-recommended-by-chatgpt": "Get recommended by ChatGPT"}[g["slug"]]
 
 
 def contact(heading="Start with one project.", topic=None):
@@ -178,7 +178,7 @@ def service_page(s):
 def market_page(m):
     path = f'/{m["slug"]}/'
     nm = m["name"].replace("the ", "")
-    ch, cld = crumbs([("Home", "/"), ("Where we work", None), (nm, None)])
+    ch, cld = crumbs([("Home", "/"), ("Worldwide", "/worldwide/"), (nm, None)])
     acts = (f'<a class="button primary" href="{wa("Hi J, I am in " + nm + " and would like to start a project.")}">Chat on WhatsApp {ARROW}</a>'
             f'<a class="button" href="#services-list">See services</a>')
     pts = "".join(f'<li class="small-card reveal"><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in m["points"])
@@ -187,7 +187,7 @@ def market_page(m):
     body = (hero(f'Working with {e(nm)}', m["h1"], m["intro"], acts, media(SVC[m["services"][0]]["media"], True), ch) +
             f'<section class="section container" aria-labelledby="how-title"><p class="kicker">How we\'d work</p><h2 id="how-title">Remote, without the friction.</h2><ul class="card-row four">{pts}</ul></section>'
             f'<section class="section band" id="services-list" aria-labelledby="svc-title"><div class="container"><p class="kicker">Services</p><h2 id="svc-title">What I do for {e(m["adj"])} clients.</h2><div class="link-grid">{cards}</div>'
-            f'<p class="markets">Also working with clients in {others}.</p></div></section>' + contact())
+            f'<p class="markets">Also working with clients in {others}, and <a href="/worldwide/">worldwide</a>.</p></div></section>' + contact())
     web = {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": m["title"], "description": m["desc"], "inLanguage": m["lang"],
            "isPartOf": {"@id": SITE + "/#website"}, "about": ORG, "spatialCoverage": {"@type": "Country", "name": nm}}
     page(path, m["title"], m["desc"], body, [web, cld])
@@ -243,6 +243,44 @@ def about_page():
     page("/about/", ABOUT["title"], ABOUT["desc"], body, [prof, person, cld])
 
 
+ZONES = [("United States", "12 to 16 hours behind", "Brief in your evening, see progress by your morning."),
+         ("Canada", "12 to 16 hours behind", "Same as the US: work moves forward overnight."),
+         ("United Kingdom and Ireland", "7 to 8 hours behind", "Your morning overlaps my afternoon."),
+         ("Rest of Europe", "6 to 7 hours behind", "Your morning overlaps my afternoon."),
+         ("United Arab Emirates", "4 hours behind", "Most of the working day overlaps."),
+         ("Singapore, Malaysia, Hong Kong, Perth", "Same time", "The working day lines up exactly."),
+         ("Sydney, Melbourne, Brisbane", "2 to 3 hours ahead", "Most of the working day overlaps."),
+         ("New Zealand", "4 to 5 hours ahead", "Your late morning and afternoon overlap.")]
+WW_FAQ = [("Do you work with clients outside these countries?", "Yes. Nurexs works fully remotely, so any business that can brief and review work in English can work with me, wherever it is."),
+          ("What language is the work in?", "English, in the spelling your market expects: American, British, Canadian, Australian or New Zealand English. Other languages are not offered."),
+          ("How do we communicate across time zones?", "Mostly in writing, by email and WhatsApp, with short calls when they help. Briefs and feedback are collected in one thread so nothing depends on being online at the same time."),
+          ("How do international clients pay?", "By card through Stripe or by bank transfer through Wise. Both handle the major currencies, so you can usually pay in your own.")]
+
+
+def worldwide_page():
+    path = "/worldwide/"
+    ch, cld = crumbs([("Home", "/"), ("Worldwide", None)])
+    rows = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in ZONES)
+    cards = "".join(f'<a class="link-card reveal" href="/{m["slug"]}/"><h3>{e(m["name"].replace("the ", ""))}.</h3><p>{e(m["points"][0][1])}</p>{ARROW}</a>' for m in MARKETS)
+    faq_html, fld = faq_block(WW_FAQ)
+    acts = (f'<a class="button primary" href="{wa("Hi J, I would like to start a project.")}">Chat on WhatsApp {ARROW}</a><a class="button" href="#zones">Time zones</a>')
+    body = (hero("Worldwide", "Clients anywhere. One studio.", "Nurexs is fully remote, so where you are matters less than how we work together. Here is how briefs, feedback and payments work across time zones.", acts, media("geo", True), ch) +
+            f'<section class="section container" aria-labelledby="how-title"><p class="kicker">How it works</p><h2 id="how-title">Remote by design.</h2><ul class="card-row four">'
+            f'<li class="small-card reveal"><h3>Written briefs.</h3><p>Send a short brief by email or WhatsApp, with examples and links. Voice notes are fine.</p></li>'
+            f'<li class="small-card reveal"><h3>One review thread.</h3><p>Drafts and feedback stay in one place, so nobody has to be online at the same time.</p></li>'
+            f'<li class="small-card reveal"><h3>Your market\'s English.</h3><p>Copy uses the spelling and search habits of the country you sell in, not American defaults.</p></li>'
+            f'<li class="small-card reveal"><h3>Pay in your currency.</h3><p>Stripe for cards, Wise for bank transfers. Both handle the major currencies.</p></li></ul></section>'
+            f'<section class="section band" id="zones" aria-labelledby="zones-title"><div class="container"><p class="kicker">Time zones</p><h2 id="zones-title">Where your day meets mine.</h2>'
+            f'<p class="intro">I work on GMT+8. Differences shift by an hour when daylight saving starts or ends.</p>'
+            f'<div class="prose" style="max-width:none"><div class="table-wrap"><table class="stack"><thead><tr><th>Where you are</th><th>Time difference</th><th>What it means</th></tr></thead><tbody>{rows}</tbody></table></div></div></div></section>'
+            f'<section class="section container" aria-labelledby="c-title"><p class="kicker">Countries</p><h2 id="c-title">Country notes.</h2><div class="link-grid">{cards}</div></section>'
+            + faq_html + contact())
+    web = {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": "Working with Nurexs from anywhere", "isPartOf": {"@id": SITE + "/#website"}, "about": ORG}
+    page(path, "Remote Studio for Clients Worldwide | Nurexs",
+         "Nurexs works remotely with businesses worldwide on short clips, AI video, landing pages, SEO, GEO and n8n automation. Time zones, languages and payment explained.",
+         body, [web, cld, fld])
+
+
 def update_home():
     p = ROOT / "index.html"
     h = p.read_text()
@@ -276,7 +314,7 @@ def llms():
              f"> Nurexs is a small remote studio run by J. It makes short-form clips from long videos, AI product videos and images, and landing pages, and works on SEO, generative engine optimization (GEO) and n8n automation. Clients are served remotely, with a focus on {MARKETS_LINE}.", "",
              f"Contact: {EMAIL} or WhatsApp https://wa.me/{WHATSAPP}. Payment by Stripe or Wise. Projects are quoted individually; a small trial is available.", "",
              "## Services"] + [f'- [{s["name"]}]({SITE}/{s["slug"]}/): {s["desc"]}' for s in SERVICES] + [
-             "", "## Where we work"] + [f'- [{m["name"].replace("the ", "")}]({SITE}/{m["slug"]}/): {m["desc"]}' for m in MARKETS] + [
+             "", "## Where we work", f"- [Worldwide]({SITE}/worldwide/): How Nurexs works with clients in any country and time zone."] + [f'- [{m["name"].replace("the ", "")}]({SITE}/{m["slug"]}/): {m["desc"]}' for m in MARKETS] + [
              "", "## Guides"] + [f'- [{g["h1"]}]({SITE}/guides/{g["slug"]}/): {g["desc"]}' for g in GUIDES] + [
              "", "## About", f"- [About Nurexs and J]({SITE}/about/)", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
@@ -293,6 +331,7 @@ if __name__ == "__main__":
     guides_index()
     for g in GUIDES: guide_page(g)
     about_page()
+    worldwide_page()
     update_home()
     llms(); sitemap()
     four = ROOT / "404.html"
