@@ -26,6 +26,9 @@ Contact: hello@nurexs.com or WhatsApp https://wa.me/60136193191. Payment by Stri
 
 ## Guides
 - [How to get your business recommended by ChatGPT.](https://nurexs.com/guides/get-recommended-by-chatgpt/): A checklist for getting your business mentioned by ChatGPT, Perplexity, Gemini and Copilot: crawler access, Bing indexing, clear facts, reviews and lists.
+- [How to build a lead follow-up workflow in n8n.](https://nurexs.com/guides/n8n-lead-follow-up/): Step by step: an n8n workflow that replies to new enquiries in minutes, logs them, alerts you and follows up until the lead answers, with error handling.
+- [The landing page checklist: 12 things to check before you launch.](https://nurexs.com/guides/landing-page-checklist/): A practical landing page checklist: one goal, a clear headline, proof, one call to action, fast loading, mobile layout, short forms, ad match and tracking.
+- [AI product video ads for online stores: a practical guide.](https://nurexs.com/guides/ai-product-video-ads/): Make AI product video ads that sell: start from real product photos, keep the product accurate, design the first seconds and follow platform AI rules.
 - [What is GEO? Generative engine optimization, explained.](https://nurexs.com/guides/what-is-geo/): Generative engine optimization (GEO) in plain English: how ChatGPT, Gemini, Perplexity and AI Overviews pick sources, and how a small business gets mentioned.
 - [n8n vs Zapier vs Make: which one fits a small business?](https://nurexs.com/guides/n8n-vs-zapier-vs-make/): A practical comparison of n8n, Zapier and Make for small businesses: pricing models, self-hosting, AI workflows, ease of use and when each one is the right choice.
 - [How to turn a podcast episode into short clips people watch.](https://nurexs.com/guides/podcast-to-short-clips/): How to turn podcast and YouTube episodes into short vertical clips for Shorts, Reels, TikTok and LinkedIn: moments, hooks, captions, framing and posting.

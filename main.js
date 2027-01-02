@@ -8,6 +8,8 @@
   const visible = new Set();
   const near = new Set();
   let paused = false;
+  // Videos wait until the page has loaded, so the first image and text arrive first.
+  let ready = document.readyState === 'complete';
 
   function syncVideo(video) {
     if (reduced.matches || paused || document.hidden || !visible.has(video)) {
@@ -20,7 +22,7 @@
     }
   }
   function loadVideo(video) {
-    if (reduced.matches || paused || document.hidden || video.hasAttribute('src')) return;
+    if (!ready || reduced.matches || paused || document.hidden || video.hasAttribute('src')) return;
     video.muted = true;
     video.src = video.dataset.src;
     video.load();
@@ -103,6 +105,10 @@
     });
     sync();
   }
+
+  if (!ready) window.addEventListener('load', () => {
+    setTimeout(() => { ready = true; near.forEach(loadVideo); }, 600);
+  }, { once: true });
 
   // Scroll drift for the stickers and pointer tilt for the portrait card.
   const stickers = [...document.querySelectorAll('[data-depth]')];

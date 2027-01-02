@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from content import SERVICES, MARKETS, WHATSAPP, EMAIL, MARKETS_LINE
 from guides import GUIDES, ABOUT
+from guides2 import MORE_GUIDES
+GUIDES = GUIDES[:1] + MORE_GUIDES + GUIDES[1:]
 
 SITE = "https://nurexs.com"
 V = "5"
@@ -35,14 +37,14 @@ def media(key, eager=False):
     w, h = SIZES[key]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<div class="media page-media"><img src="/assets/motion/{key}.jpg" width="{w}" height="{h}" alt="{e(ALTS[key])}" {load}>'
-            f'<video muted loop playsinline preload="none" poster="/assets/motion/{key}.jpg" data-src="/assets/motion/{key}.mp4" aria-hidden="true" tabindex="-1"></video></div>')
+            f'<video muted loop playsinline preload="none" data-src="/assets/motion/{key}.mp4" aria-hidden="true" tabindex="-1"></video></div>')
 
 
 def header():
     return ('<a class="skip-link" href="#main">Skip to content</a>\n'
             '<header class="site-header"><div class="container header-inner">'
             '<a class="wordmark" href="/" aria-label="Nurexs home">nurexs<span aria-hidden="true"></span></a>'
-            '<nav aria-label="Main navigation"><a href="/#services">Services</a><a href="/guides/">Guides</a><a href="#contact">Contact</a></nav>'
+            '<nav aria-label="Main navigation"><a href="/#services">Services</a><a class="nav-work" href="/work/nurexs-com/">Work</a><a href="/guides/">Guides</a><a href="#contact">Contact</a></nav>'
             '</div></header>')
 
 
@@ -57,11 +59,12 @@ def footer():
             f'<p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="https://wa.me/{WHATSAPP}">WhatsApp</a></p></div>'
             f'<nav aria-label="Services"><h2>Services</h2><ul>{svc}</ul></nav>'
             f'<nav aria-label="Where we work"><h2>Where we work</h2><ul><li><a href="/worldwide/">Worldwide</a></li>{mk}</ul></nav>'
-            f'<nav aria-label="Studio"><h2>Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li>{gd}</ul></nav>'
+            f'<nav aria-label="Studio"><h2>Studio</h2><ul><li><a href="/about/">About</a></li><li><a href="/work/nurexs-com/">Work</a></li><li><a href="/worldwide/">Working remotely</a></li><li><a href="/guides/">All guides</a></li>{gd}</ul></nav>'
             f'</div></div></footer><!--/footer-->')
 
 
 def short_title(g):
+    if "short" in g: return g["short"]
     return {"what-is-geo": "What is GEO?", "n8n-vs-zapier-vs-make": "n8n vs Zapier vs Make", "podcast-to-short-clips": "Podcast to short clips", "get-recommended-by-chatgpt": "Get recommended by ChatGPT"}[g["slug"]]
 
 
@@ -102,7 +105,8 @@ def related_cards(slugs, title="Works well with."):
 ORG = {"@id": SITE + "/#org"}
 
 
-def page(path, title, desc, body, ld_items, lastmod=UPDATED, og_type="website"):
+def page(path, title, desc, body, ld_items, lastmod=UPDATED, og_type="website", og_img=None):
+    og_url, og_w, og_h = og_img or (f"{SITE}/og.jpg", 1200, 630)
     url = SITE + path
     ld = {"@context": "https://schema.org", "@graph": ld_items}
     doc = f"""<!doctype html>
@@ -119,9 +123,10 @@ def page(path, title, desc, body, ld_items, lastmod=UPDATED, og_type="website"):
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{url}">
   <meta property="og:site_name" content="Nurexs">
-  <meta property="og:image" content="{SITE}/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="{og_url}">
+  <meta property="og:image:width" content="{og_w}">
+  <meta property="og:image:height" content="{og_h}">
+  <link rel="alternate" type="application/rss+xml" title="Nurexs guides" href="/guides/feed.xml">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{ICON}">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -168,11 +173,11 @@ def service_page(s):
             f'<p class="intro">Every project is quoted after a short brief. Start small and scale up once it works.</p></div><ul class="checks">{get}</ul></div></section>'
             f'<section class="section container" id="how" aria-labelledby="how-title"><p class="kicker">How it works</p><h2 id="how-title">Three steps.</h2><ol class="work-steps steps-row">{steps}</ol>'
             f'<p class="markets">Working remotely with clients in {mk}.</p></section>'
-            + faq_html + related_cards(s["related"]) + contact(topic=s["short"]))
+            + faq_html + guide_links([g for g in GUIDES if s["slug"] in g["related"]]) + related_cards(s["related"]) + contact(topic=s["short"]))
     svc_ld = {"@type": "Service", "@id": SITE + path + "#service", "name": s["name"], "serviceType": s["name"], "description": s["desc"],
               "url": SITE + path, "provider": ORG, "areaServed": [{"@type": "Country", "name": m["name"].replace("the ", "")} for m in MARKETS]}
     web = {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": s["title"], "description": s["desc"], "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + path + "#service"}}
-    page(path, s["title"], s["desc"], body, [web, svc_ld, cld, fld])
+    page(path, s["title"], s["desc"], body, [web, svc_ld, cld, fld], og_img=(f'{SITE}/assets/motion/{s["media"]}.jpg', 900, 600))
 
 
 def market_page(m):
@@ -201,11 +206,11 @@ def guide_page(g):
     body = (f'<article class="container article">{ch}<header class="article-head"><p class="kicker">Guide</p><h1>{e(g["h1"])}</h1>'
             f'<p class="intro">{e(g["lede"])}</p><p class="byline">By <a href="/about/">J at Nurexs</a> · <time datetime="{g["published"]}">{fmt(g["published"])}</time></p></header>'
             f'<div class="prose">{g["body"]}<aside class="article-cta"><h2>Want this done for you?</h2><div class="actions">{rel}</div></aside></div></article>'
-            + faq_html + contact())
+            + faq_html + guide_links([x for x in GUIDES if x is not g and set(x["related"]) & set(g["related"])][:3], "More guides.") + contact())
     art = {"@type": "Article", "@id": SITE + path + "#article", "headline": g["h1"], "description": g["desc"], "url": SITE + path,
            "datePublished": g["published"], "dateModified": g["published"], "image": SITE + f'/assets/motion/{g["media"]}.jpg',
            "author": {"@type": "Person", "name": "J", "url": SITE + "/about/", "worksFor": ORG}, "publisher": ORG, "mainEntityOfPage": SITE + path, "inLanguage": "en"}
-    page(path, g["title"], g["desc"], body, [art, cld, fld], g["published"], "article")
+    page(path, g["title"], g["desc"], body, [art, cld, fld], g["published"], "article", (f'{SITE}/assets/motion/{g["media"]}.jpg', 900, 600))
 
 
 def fmt(d):
@@ -281,13 +286,53 @@ def worldwide_page():
          body, [web, cld, fld])
 
 
+def guide_links(gs, title="Guides on this."):
+    if not gs: return ""
+    cards = "".join(f'<a class="link-card reveal" href="/guides/{g["slug"]}/"><h3>{e(short_title(g))}</h3><p>{e(g["lede"].split(". ")[0].rstrip("."))}.</p>{ARROW}</a>' for g in gs)
+    return (f'<section class="section container" aria-labelledby="gl-title"><p class="kicker">Guides</p>'
+            f'<h2 id="gl-title">{title}</h2><div class="link-grid">{cards}</div></section>')
+
+
+def feed():
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    items = "".join(f"""<item><title>{e(g["h1"])}</title><link>{SITE}/guides/{g["slug"]}/</link><guid>{SITE}/guides/{g["slug"]}/</guid><pubDate>{format_datetime(datetime.fromisoformat(g["published"]).replace(tzinfo=timezone.utc))}</pubDate><description>{e(g["desc"])}</description></item>""" for g in sorted(GUIDES, key=lambda g: g["published"], reverse=True))
+    (ROOT / "guides" / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Nurexs guides</title><link>{SITE}/guides/</link><description>Practical guides on short clips, AI video, landing pages, SEO, GEO and n8n automation.</description><language>en</language>{items}</channel></rss>\n')
+
+
+def work_page():
+    path = "/work/nurexs-com/"
+    ch, cld = crumbs([("Home", "/"), ("Work", None), ("nurexs.com", None)])
+    body = (hero("Case study", "nurexs.com: a studio site that moves and gets found.", "The Nurexs website is our own project, built end to end: design, motion, a multi-page structure for search, and the work to get it indexed by Google and Bing.",
+                 f'<a class="button primary" href="/">See the site {ARROW}</a><a class="button" href="#contact">Start a project</a>', media("landing", True), ch) +
+            f'<section class="container article"><div class="prose">'
+            f'<h2>The brief</h2><p>A simple, confident site for a one-person studio selling six services worldwide: short clips, AI video and images, landing pages, SEO, GEO and n8n automation. It had to feel alive, with motion on every section, without being slow, and it had to be easy for search engines and AI assistants to understand.</p>'
+            f'<h2>What we made</h2><ul>'
+            f'<li><strong>Design and motion.</strong> A bold, bright layout with a looping animation for every service, a cleaned-up founder portrait as the hero, and a single control that pauses all motion. Visitors who prefer reduced motion get still images.</li>'
+            f'<li><strong>More than 25 pages, built from one source.</strong> Six service pages, country pages, practical guides, an about page and this case study, generated from one content file so titles, structured data, the sitemap and internal links stay consistent.</li>'
+            f'<li><strong>Search and AI groundwork.</strong> Unique titles and descriptions, Organization, Service, Article, FAQ and breadcrumb structured data, a sitemap, an RSS feed, an llms.txt summary, and explicit access for AI search crawlers.</li>'
+            f'<li><strong>Indexing.</strong> The domain was verified in Google Search Console and Bing Webmaster Tools, the sitemap submitted and new pages pushed to Bing through IndexNow. Google started indexing pages within days.</li></ul>'
+            f'<h2>Keeping it fast</h2><p>Motion is usually what makes a site slow, so every choice was made with a phone on a slow connection in mind:</p><ul>'
+            f'<li>The eight animation loops were re-encoded from about 8 MB to about 3.6 MB in total with no visible loss.</li>'
+            f'<li>Videos load only when they come into view, and only after the page itself has loaded.</li>'
+            f'<li>The hero photo loads first, with a smaller version for phones.</li></ul>'
+            f'<p>In a lab test simulating a slow 4G phone, the homepage\'s largest contentful paint dropped from about 3.0 seconds to about 1.8 seconds after these changes, inside Google\'s 2.5-second “good” threshold.</p>'
+            f'<h2>Want something similar?</h2><p>The same approach works for a product launch, a service business or a store: a page that looks like you, moves, loads fast and is built to be found. See <a href="/landing-page-design/">landing page design</a>, <a href="/seo/">SEO</a> and <a href="/geo/">GEO</a>.</p>'
+            f'</div></section>' + contact())
+    cs = {"@type": "Article", "@id": SITE + path + "#article", "headline": "nurexs.com: a studio site that moves and gets found", "url": SITE + path,
+          "datePublished": UPDATED, "author": {"@id": SITE + "/about/#j"}, "publisher": ORG, "image": SITE + "/assets/motion/landing.jpg", "about": {"@id": SITE + "/landing-page-design/#service"}}
+    page(path, "Case Study: Designing and Building nurexs.com | Nurexs",
+         "How Nurexs designed, animated and built its own website: motion on every section, fast loading on phones, structured data and indexing in Google and Bing.",
+         body, [cs, cld], og_type="article", og_img=(f"{SITE}/assets/motion/landing.jpg", 900, 600))
+
+
 def update_home():
     p = ROOT / "index.html"
     h = p.read_text()
     h = re.sub(r"<!--footer-->.*?<!--/footer-->", lambda _: footer(), h, flags=re.S)
     if "<!--footer-->" not in h:
         h = re.sub(r'<footer class="container footer">.*?</footer>', lambda _: footer(), h, flags=re.S)
-    h = re.sub(r'<nav aria-label="Main navigation">.*?</nav>', '<nav aria-label="Main navigation"><a href="#services">Services</a><a href="/guides/">Guides</a><a href="#contact">Contact</a></nav>', h, count=1)
+    h = re.sub(r'<nav aria-label="Main navigation">.*?</nav>', '<nav aria-label="Main navigation"><a href="#services">Services</a><a class="nav-work" href="/work/nurexs-com/">Work</a><a href="/guides/">Guides</a><a href="#contact">Contact</a></nav>', h, count=1)
     # Link each service card title to its page.
     for s, title in zip(SERVICES, re.findall(r'<div class="service-body"><h3>(.*?)</h3>', h)):
         if "<a " not in title:
@@ -332,6 +377,8 @@ if __name__ == "__main__":
     for g in GUIDES: guide_page(g)
     about_page()
     worldwide_page()
+    work_page()
+    feed()
     update_home()
     llms(); sitemap()
     four = ROOT / "404.html"
